@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bienestar UC • El arte de escuchar(te)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo -->
+  <canvas id="waveCanvas" aria-hidden="true"></canvas>
+  <div id="grain" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Encuentra apoyo a tiempo • Universidad Continental</div>
+      <h1>EL ARTE DE ESCUCHAR(TE)</h1>
+    </header>
+
+    <!-- Barra superior -->
+    <div class="microbar">
+      <div class="pills">
+        <span class="pill" id="status">Listo</span>
+        <span class="pill">Privado: tu API se guarda solo en tu dispositivo</span>
+      </div>
+
+      <!-- Menú -->
+      <div class="menu">
+        <button id="menuBtn" class="ghost" aria-haspopup="dialog" aria-expanded="false">Opciones ▾</button>
+        <div id="menuPanel" class="menuPanel" role="dialog" aria-label="Opciones">
+          <div class="panelGrabber" aria-hidden="true"></div>
+          <label>
+            Respuesta
+            <select id="mode">
+              <option value="text">Solo texto</option>
+              <option value="audio">Solo audio</option>
+              <option value="both" selected>Ambos</option>
+            </select>
+          </label>
+
+          <label>
+            Voz (navegador)
+            <select id="voiceSel"></select>
+          </label>
+
+          <div class="rowBtns">
+            <button id="btnSettings" class="ghost full">Ajustes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat (altura fija + scroll) -->
+    <section class="stage">
+      <article class="chat card" aria-live="polite">
+        <div class="messages" id="messages"></div>
+        <form class="chatbar" id="chatForm">
+          <textarea id="q" rows="2" autocomplete="off"
+            placeholder="Escribe cómo te sientes… (Enter para enviar)"></textarea>
+          <button class="primary" type="submit" aria-label="Enviar">Enviar</button>
+        </form>
+      </article>
+    </section>
+
+    <footer>
+      Este asistente brinda <em>orientación</em>, no reemplaza la evaluación clínica.
+    </footer>
+  </div>
+
+  <!-- Modal API -->
+  <dialog id="dlg">
+    <form method="dialog" class="modal">
+      <h3>Configurar API</h3>
+
+      <label>OpenAI API Key</label>
+      <input id="apiKey" type="password" inputmode="verbatim" placeholder="sk-..." autocomplete="off" />
+
+      <label>Modelo</label>
+      <select id="model">
+        <option value="gpt-4o-mini" selected>gpt-4o-mini</option>
+        <option value="gpt-4o">gpt-4o</option>
+        <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+      </select>
+
+      <div class="right">
+        <button class="ghost" value="cancel">Cerrar</button>
+        <button class="primary" id="saveSettings" value="default">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Derivación: lista de especialistas -->
+  <dialog id="handoffDlg" class="handoffDlg">
+    <article class="handoffCard grid">
+      <header class="handoffHead">
+        <h4>Personas que pueden ayudarte</h4>
+        <button id="closeHandoff" class="ghost close" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="proList" class="proList"><!-- tarjetas dinámicas --></div>
+      <p class="note">También puedes escribir al Centro Psicológico UC para coordinar cita.</p>
+    </article>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
